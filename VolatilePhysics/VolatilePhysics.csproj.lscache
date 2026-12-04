@@ -1,4 +1,4 @@
-version=1
+version=2.3
 
 # This file caches language service data to improve the performance of C# Dev Kit.
 # It is not intended for manual editing. It can safely be deleted and will be
@@ -8,23 +8,28 @@ version=1
 #   "dotnet.projectsystem.cacheInProjectFolder": true
 
 [project]
+project=VolatilePhysics.csproj
 language=C#
 primary
 lastDtbSucceeded
 
 [properties]
 AssemblyName=VolatilePhysics
-CommandLineArgsForDesignTimeEvaluation=-langversion:7.3 -define:TRACE
-CompilerGeneratedFilesOutputPath=
+BaseIntermediateOutputPath=obj/
+BaseOutputPath=bin/
+DebugSymbols=false
+HotReloadBrowserToolsEnabled=false
+IntermediateOutputPath=obj/Release/netstandard2.0/
 MaxSupportedLangVersion=7.3
+MetadataUpdaterSupport=false
+Optimize=true
+OutputType=Library
 ProjectAssetsFile=<PATH>obj/project.assets.json
 RootNamespace=VolatilePhysics
-RunAnalyzers=
-RunAnalyzersDuringLiveAnalysis=
-SolutionPath=<PATH>../VolatilePhysics.sln
+TargetFramework=netstandard2.0
 TargetFrameworkIdentifier=.NETStandard
-TargetPath=<PATH>bin/Debug/netstandard2.0/VolatilePhysics.dll
-TargetRefPath=
+TargetFrameworkVersion=v2.0
+TargetPath=<PATH>bin/Release/netstandard2.0/VolatilePhysics.dll
 TemporaryDependencyNodeTargetIdentifier=netstandard2.0
 
 [commandLineArguments]
@@ -35,13 +40,13 @@ TemporaryDependencyNodeTargetIdentifier=netstandard2.0
 /fullpaths
 /nostdlib+
 /errorreport:prompt
-/define:TRACE;DEBUG;NETSTANDARD;NETSTANDARD2_0;NETSTANDARD1_0_OR_GREATER;NETSTANDARD1_1_OR_GREATER;NETSTANDARD1_2_OR_GREATER;NETSTANDARD1_3_OR_GREATER;NETSTANDARD1_4_OR_GREATER;NETSTANDARD1_5_OR_GREATER;NETSTANDARD1_6_OR_GREATER;NETSTANDARD2_0_OR_GREATER
+/define:TRACE;RELEASE;NETSTANDARD;NETSTANDARD2_0;NETSTANDARD1_0_OR_GREATER;NETSTANDARD1_1_OR_GREATER;NETSTANDARD1_2_OR_GREATER;NETSTANDARD1_3_OR_GREATER;NETSTANDARD1_4_OR_GREATER;NETSTANDARD1_5_OR_GREATER;NETSTANDARD1_6_OR_GREATER;NETSTANDARD2_0_OR_GREATER
 /highentropyva+
-/debug+
+/debug-
 /debug:portable
 /filealign:512
-/optimize-
-/out:obj\Debug\netstandard2.0\VolatilePhysics.dll
+/optimize+
+/out:obj/Release/netstandard2.0/VolatilePhysics.dll
 /target:library
 /warnaserror-
 /utf8output
@@ -52,18 +57,20 @@ TemporaryDependencyNodeTargetIdentifier=netstandard2.0
 [sourceFiles]
 Extensions/VoltExplosion.cs
 Internals/
- Axis.cs
  Broadphase/
   IBroadphase.cs
   NaiveBroadphase.cs
   TreeBroadphase.cs
- CheapList.cs
  Collision/
   Collision.cs
   Contact.cs
+  Intersection.cs
   Manifold.cs
+  Query.cs
+ Axis.cs
+ CheapList.cs
  IIndexedValue.cs
-obj/Debug/netstandard2.0/
+obj/Release/netstandard2.0/
  .NETStandard,Version=v2.0.AssemblyAttributes.cs
  VolatilePhysics.AssemblyInfo.cs
 RayCast/
@@ -88,7 +95,7 @@ VoltVector2.cs
 VoltWorld.cs
 
 [metadataReferences]
-../FixedMath.Net/bin/Debug/netstandard2.0/FixedMath.Net.dll
+../FixedMath.Net/bin/Release/netstandard2.0/FixedMath.Net.dll
 <NUGET>/netstandard.library/2.0.3/build/netstandard2.0/ref/
  Microsoft.Win32.Primitives.dll
  mscorlib.dll
@@ -204,5 +211,13 @@ VoltWorld.cs
  System.Xml.XPath.dll
  System.Xml.XPath.XDocument.dll
 
+[analyzerReferences]
+
 [analyzerConfigFiles]
-obj/Debug/netstandard2.0/VolatilePhysics.GeneratedMSBuildEditorConfig.editorconfig
+obj/Release/netstandard2.0/VolatilePhysics.GeneratedMSBuildEditorConfig.editorconfig
+
+[projectReferences]
+../FixedMath.Net/FixedMath.Net.csproj
+
+[capabilities]
+Pack

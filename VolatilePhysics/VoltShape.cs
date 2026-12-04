@@ -230,6 +230,12 @@ namespace Volatile
       this.IsInitialized = false;
 #endif
 
+      this.IsEnabled = true;
+      this.IsTrigger = false;
+      this.IgnoreTriggers = false;
+      this.IgnoreRaycasts = false;
+      this.ClearOnCollisionEvent();
+
       this.UserData = null;
       this.Body = null;
 

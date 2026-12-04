@@ -132,10 +132,10 @@ namespace Volatile
     /// <summary>
     /// The local angular damping.
     /// </summary>
-    public Fix64 AngularDamping { get; set; } = (Fix64)1;
+    public Fix64 AngularDamping { get; set; } = Fix64.One;
     public Fix64 AngularVelocity { get; set; }
 
-    public Fix64 BiasStrength = (Fix64)1;
+    public Fix64 BiasStrength = Fix64.One;
     
     /// <summary>
     /// Sets whether or not the body will be affected by the World's gravity. 
@@ -614,6 +614,25 @@ namespace Volatile
       this.BodyType = VoltBodyType.Invalid;
       this.CollisionFilter = null;
 
+      this.IsEnabled = true;
+      this.WakeUp();
+      this.SleepEpsilon = (Fix64)20;
+      this.SleepTimerSeconds = (Fix64)0.25;
+      this.CanSleep = true;
+      this.SleepGravityScaling = true;
+
+      this.RaycastMove = false;
+      this.IsFixedAngle = false;
+      this.IsFixedPosition = false;
+      this.IgnoreTriggers = false;
+      this.IgnoreRaycasts = false;
+      this.LinearDamping = VoltVector2.one;
+      this.AngularDamping = Fix64.One;
+      this.BiasStrength = Fix64.One;
+
+      this.IsAffectedByWorldGravity = true;
+      this.Gravity = VoltVector2.zero;
+
       this.Angle = Fix64.Zero;
       this.LinearVelocity = VoltVector2.zero;
       this.AngularVelocity = Fix64.Zero;
@@ -623,10 +642,18 @@ namespace Volatile
       this.Inertia = Fix64.Zero;
       this.InvMass = Fix64.Zero;
       this.InvInertia = Fix64.Zero;
+      
+      this.IsTrigger = false;
+      this.collisions.Clear();
+      this.triggers.Clear();
+      this.ClearOnCollisionEvent();
+      this.ClearOnTriggerEvent();
 
-      Position = VoltVector2.zero;
-      Facing = VoltVector2.zero;
-      AABB = new VoltAABB();
+      this.Gravity = VoltVector2.zero;
+
+      this.Position = VoltVector2.zero;
+      this.Facing = VoltVector2.zero;
+      this.AABB = new VoltAABB();
     }
 
     #region Collision
