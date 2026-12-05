@@ -145,6 +145,10 @@ namespace Volatile
     {
       base.Reset();
 
+      bodyVertices = new VoltVector2[0];
+      worldVertices = new VoltVector2[0];
+      bodyAxes = new Axis[0];
+
       this.countWorld = 0;
       this.countBody = 0;
     }
