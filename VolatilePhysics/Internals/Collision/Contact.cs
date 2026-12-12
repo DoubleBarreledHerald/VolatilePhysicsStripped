@@ -150,9 +150,13 @@ namespace Volatile
 
       if (effectiveMass < VoltConfig.MINIMUM_DYNAMIC_MASS) return;
 
-      Fix64 seperation = VoltMath.Min((Fix64)0, -Fix64.Abs(penetration) + VoltConfig.ResolveSlop);
-      Fix64 velocityBias = (VoltConfig.ResolveRate / bodyA.World.DeltaTime) * seperation;
+      Fix64 velocityBias = Fix64.Zero;
 
+      if (VoltConfig.RESOLVE_TYPE == VoltConfig.ResolveType.Velocity)
+      {
+        Fix64 seperation = VoltMath.Min((Fix64)0, -Fix64.Abs(penetration) + VoltConfig.ResolveSlop);
+        velocityBias = (VoltConfig.ResolveRate / bodyA.World.DeltaTime) * seperation;
+      }
       Fix64 lambda = -(Cdot + velocityBias) / effectiveMass;
       
       // Clamp the accumulated impulse
@@ -165,6 +169,14 @@ namespace Volatile
       VoltVector2 impulse = normal * lambda;
       bodyA.ApplyImpulse(-impulse, worldA);
       bodyB.ApplyImpulse(impulse, worldB);
+
+      //REF: https://github.com/RandyGaul/ImpulseEngine/blob/master/Manifold.cpp#L123
+      if (VoltConfig.RESOLVE_TYPE == VoltConfig.ResolveType.Position)
+      {
+        VoltVector2 correction = VoltMath.Max( penetration - VoltConfig.ResolveSlop, Fix64.Zero ) / (this.invMassA + this.invMassB) * normal * (VoltConfig.ResolveRate * bodyA.World.IterationInvScale);
+        bodyA.Set(bodyA.Position - correction * bodyA.InvMass, bodyA.Angle);
+        bodyB.Set(bodyB.Position + correction * bodyB.InvMass, bodyB.Angle);
+      }
     }
 
     internal void SolveFriction(Manifold manifold)

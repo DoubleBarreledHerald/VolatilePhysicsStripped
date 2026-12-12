@@ -46,7 +46,19 @@ namespace Volatile
         /// Number of iterations when updating the world.
         /// Defaults to Config.DEFAULT_ITERATION_COUNT.
         /// </summary>
-        public int IterationCount { get; set; }
+        public int IterationCount {
+            get
+            {
+                return _iterationCount;
+            }
+            set
+            {
+                _iterationCount = value;
+                IterationInvScale = Fix64.One / (Fix64)IterationCount;
+            }
+        }
+        private int _iterationCount;
+        internal Fix64 IterationInvScale;
 
         /// <summary>
         /// Number of iterations when updating the world.

@@ -64,5 +64,12 @@ namespace Volatile
       Fast,
       SAT
     }
+    //
+    public static ResolveType RESOLVE_TYPE = ResolveType.Velocity;
+    public enum ResolveType
+    {
+      Velocity,
+      Position
+    }
   }
 }
